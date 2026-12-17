@@ -1,0 +1,245 @@
+<% if (!outcome || !player) { %>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 py-12">
+    <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-4">
+      <h1 class="font-display text-2xl font-bold text-slate-900">
+        No Recent Evaluation Selected
+      </h1>
+      <p class="text-sm text-slate-600">
+        Open a Design Studio and click Evaluate Product to view your official evaluation results.
+      </p>
+      <a
+        href="<%= player ? '/missions' : '/register' %>"
+        class="pm-gradient inline-flex items-center gap-2 rounded-xl px-6 py-3 min-h-[44px] text-sm font-bold text-slate-950"
+      >
+        <span><%= player ? 'Return to Missions' : 'Start Registration' %></span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+<% } else {
+  const level = outcome.level;
+  const productTitle = outcome.productTitle;
+  const evaluation = outcome.evaluation;
+  const newBadges = outcome.newBadges || [];
+  const passed = evaluation.passed;
+  const totalCost = evaluation.costBreakdown.totalCost;
+  const budget = evaluation.costBreakdown.budget;
+  const remainingBudget = evaluation.costBreakdown.remainingBudget;
+  const budgetExcess = evaluation.costBreakdown.budgetExcess;
+%>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+    <% if (passed) { %>
+      <section class="pm-gradient rounded-2xl p-6 sm:p-9 text-slate-950 shadow-sm space-y-4">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wide text-slate-900/85">
+          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Level <%= level %> · <%= productTitle %> · PASSED</span>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950" style="text-wrap: balance">
+          🎉 CONGRATULATIONS! LEVEL COMPLETED!
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-900/90 leading-relaxed max-w-2xl">
+          Excellent work! You have successfully completed this product-design challenge. Your ability to balance functionality, material quality, and cost efficiency demonstrates an important principle of Industrial Engineering: good design is not simply about choosing the most attractive product; it is about making informed decisions that satisfy requirements within real constraints.
+        </p>
+
+        <p class="text-sm font-semibold text-slate-950">
+          <%= level < 3
+            ? 'Keep going. Your next design challenge awaits!'
+            : 'All three challenges are complete — your final results and verified certificate are ready!' %>
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+          <% if (level === 1) { %>
+            <a
+              href="/studio/2"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 min-h-[44px] text-sm font-bold text-white shadow-sm hover:bg-slate-800 transition-colors"
+            >
+              <span>Proceed to Level 2</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          <% } else if (level === 2) { %>
+            <a
+              href="/studio/3"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 min-h-[44px] text-sm font-bold text-white shadow-sm hover:bg-slate-800 transition-colors"
+            >
+              <span>Proceed to Level 3</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          <% } else { %>
+            <a
+              href="/congratulations"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 min-h-[44px] text-sm font-bold text-white shadow-sm hover:bg-slate-800 transition-colors"
+            >
+              <span>View Final Results and Certificate</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          <% } %>
+
+          <a
+            href="/studio/<%= level %>"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/90 px-5 py-3.5 min-h-[44px] text-sm font-semibold text-slate-900 hover:bg-white transition-colors"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Review Level <%= level %> Studio</span>
+          </a>
+        </div>
+      </section>
+    <% } else { %>
+      <section class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-6 sm:p-9 text-slate-900 shadow-sm space-y-4">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wide text-amber-900">
+          <span>Level <%= level %> · <%= productTitle %> · <%= evaluation.feedback.statusLabel %></span>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950" style="text-wrap: balance">
+          🔄 DESIGN NOT YET PASSED
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-800 leading-relaxed max-w-2xl">
+          <%= evaluation.feedback.headline %>. You're making progress! Every design iteration is an opportunity to improve. Review the evaluation feedback below, reconsider your material and feature selections, and try again.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+          <a
+            href="/studio/<%= level %>"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 min-h-[44px] text-sm font-bold text-white shadow-sm hover:bg-slate-800 transition-colors"
+          >
+            <span>Return to Design Studio / Improve My Design</span>
+          </a>
+
+          <a
+            href="/progress"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 min-h-[44px] text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+          >
+            <span>View Attempt History</span>
+          </a>
+        </div>
+      </section>
+    <% } %>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="text-xs font-medium text-slate-500">Final WSM Score</div>
+        <div class="mt-1 font-mono text-2xl font-bold text-slate-950 tabular-nums">
+          <%= evaluation.wsmScore.toFixed(2) %><span class="text-xs font-normal text-slate-500"> / 10.00</span>
+        </div>
+        <div class="mt-1 text-xs font-semibold <%= evaluation.meetsWsmTarget ? 'text-emerald-700' : 'text-amber-700' %>">
+          Target ≥ <%= evaluation.targetWsm.toFixed(2) %> (<%= evaluation.meetsWsmTarget ? 'Met' : 'Below Target' %>)
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="text-xs font-medium text-slate-500">Manufacturing Cost</div>
+        <div class="mt-1 font-mono text-2xl font-bold tabular-nums <%= evaluation.withinBudget ? 'text-slate-950' : 'text-red-700' %>">
+          $<%= totalCost.toFixed(2) %>
+        </div>
+        <div class="mt-1 text-xs text-slate-600 font-mono">
+          Budget Limit: $<%= budget.toFixed(2) %>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="text-xs font-medium text-slate-500">
+          <%= evaluation.withinBudget ? 'Remaining Budget' : 'Budget Exceeded By' %>
+        </div>
+        <div class="mt-1 font-mono text-2xl font-bold tabular-nums <%= evaluation.withinBudget ? 'text-emerald-700' : 'text-red-700' %>">
+          $<%= (evaluation.withinBudget ? remainingBudget : budgetExcess).toFixed(2) %>
+        </div>
+        <div class="mt-1 text-xs font-semibold <%= evaluation.withinBudget ? 'text-emerald-700' : 'text-red-700' %>">
+          <%= evaluation.withinBudget ? 'Within Budget' : 'Over Budget' %>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="text-xs font-medium text-slate-500">Evaluation Outcome</div>
+        <div class="mt-1 font-display text-xl font-bold <%= passed ? 'text-emerald-700' : 'text-amber-700' %>">
+          <%= passed ? 'Passed' : 'Needs Redesign' %>
+        </div>
+        <div class="mt-1 text-xs text-slate-600">
+          Level <%= level %> · <%= productTitle %>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="font-display text-lg font-bold text-slate-900">
+          Weighted Scoring Model (WSM) Breakdown
+        </h2>
+        <div class="font-mono text-xs text-slate-600 tabular-nums">
+          WSM =
+          <%= evaluation.criteria.map(function(c) { return '(' + c.weight.toFixed(2) + '×' + c.rawScore.toFixed(2) + ')'; }).join(' + ') %>
+          = <strong class="text-slate-950"><%= evaluation.wsmScore.toFixed(2) %></strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <% evaluation.criteria.forEach(function(c) { %>
+          <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-900"><%= c.label %> (<%= Math.round(c.weight * 100) %>%)</span>
+              <span class="font-mono font-bold text-slate-900 tabular-nums"><%= c.rawScore.toFixed(2) %> / 10</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+              <div class="h-full bg-[#2DCED9]" style="width: <%= Math.min(100, c.rawScore * 10) %>%"></div>
+            </div>
+            <div class="font-mono text-xs text-slate-600 tabular-nums">
+              Weighted Contribution: <%= c.rawScore.toFixed(2) %> × <%= c.weight.toFixed(2) %> =
+              <strong class="text-slate-950"><%= c.weightedScore.toFixed(2) %></strong>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed"><%= c.explanation %></p>
+          </div>
+        <% }); %>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+      <h2 class="font-display text-lg font-bold text-slate-900">
+        Engineering Feedback &amp; Trade-Off Analysis
+      </h2>
+      <p class="text-sm text-slate-700 leading-relaxed"><%= evaluation.feedback.tradeOffSummary %></p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+        <% if (evaluation.feedback.strengths.length > 0) { %>
+          <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+            <div class="text-xs font-bold text-slate-900 mb-2">Successful Design Decisions</div>
+            <ul class="space-y-1.5 text-xs text-slate-700">
+              <% evaluation.feedback.strengths.forEach(function(s) { %>
+                <li>• <%= s %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+
+        <% if (evaluation.feedback.improvements.length > 0) { %>
+          <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+            <div class="text-xs font-bold text-slate-900 mb-2">Areas to Improve</div>
+            <ul class="space-y-1.5 text-xs text-slate-700">
+              <% evaluation.feedback.improvements.forEach(function(imp) { %>
+                <li>• <%= imp %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+
+        <% if (evaluation.feedback.redesignSuggestions.length > 0) { %>
+          <div class="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+            <div class="text-xs font-bold text-slate-900 mb-2">Redesign Suggestions</div>
+            <ul class="space-y-1.5 text-xs text-slate-700">
+              <% evaluation.feedback.redesignSuggestions.forEach(function(sug) { %>
+                <li>• <%= sug %></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% } %>
+      </div>
+
+      <% if (newBadges.length > 0) { %>
+        <div class="rounded-xl border border-[#EFC62D]/60 bg-[#EFC62D]/15 p-4 flex items-center gap-3 text-xs sm:text-sm font-semibold text-slate-900">
+          <svg class="h-5 w-5 text-[#B45309] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>New Achievement Badge Unlocked: <%= newBadges.join(', ') %></span>
+        </div>
+      <% } %>
+    </section>
+  </div>
+<% } %>
