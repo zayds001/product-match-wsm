@@ -2,6 +2,19 @@
 
 An Industrial Engineering educational simulation aligned with **IISE Body of Knowledge – Area 13: Product Design and Development**, powered by the Weighted Scoring Model (`WSM = Σ (wᵢ × sᵢ)`), **Express**, **EJS**, **React**, and **Sequelize + PostgreSQL**.
 
+## Live Demo
+- **Deployed Website:** https://product-match-wsm-based-1.vercel.app
+
+## Team Members
+**Class A · Team 1**  
+Programming Logic Capstone Project — Industrial Engineering Study Program, Faculty of Engineering, Universitas Pembangunan Nasional "Veteran" Jakarta (2026)
+
+| No. | Name | NIM |
+| :-: | :--- | :--- |
+| 1 | Zahratu Asyita | 2610312007 |
+| 2 | Arinta Kalyca Atinnaputri | 2610312026 |
+| 3 | Abdulkareem Zayd Saleem | 2610312901 |
+
 ## Architecture
 
 - **Server-Rendered EJS Pages (`views/layout.ejs`)**:
